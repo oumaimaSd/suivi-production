@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Suivi Production</title>
+
+<!-- Librairies externes -->
+<script src="https://unpkg.com/html5-qrcode"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/choices.js/public/assets/styles/choices.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/choices.js/public/assets/scripts/choices.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/choices.js/public/assets/styles/choices.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/choices.js/public/assets/scripts/choices.min.js"></script>
+
+<style>
+    body {
+        font-family: "Poppins", sans-serif;
+        background: #f7f7f7;
+        margin: 0;
+        padding: 0;
+    }
+
+    nav {
+        background-color: #e7e8eb;
+        color: #272525;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 25px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        position: sticky;
+        top: 0;
+        z-index: 10;
+    }
+
+    nav h2 {
+        margin: 0;
+        font-size: 20px;
+        letter-spacing: 1px;
+    }
+
+    nav button {
+        background-color: #971010;
+        border: none;
+        color: #fff;
+        font-size: 15px;
+        padding: 8px 15px;
+        margin-left: 10px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    nav button:hover {
+        background-color: #971010;
+        transform: scale(1.05);
+    }
+
+    .form-section {
+        background: white;
+        margin: 25px auto;
+        padding: 25px;
+        border-radius: 12px;
+        width: 90%;
+        max-width: 900px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .form-section h3 {
+        color: #2b2d42;
+        margin-bottom: 20px;
+        font-size: 22px;
+        text-align: center;
+        border-bottom: 3px solid #971010;
+        display: inline-block;
+        padding-bottom: 5px;
+    }
+
+    .form-section input, 
+    .form-section select {
+        width: 100%;
+        margin-bottom: 15px;
+        padding: 10px;
+        border: 2px solid #ccc;
+        border-radius: 8px;
+        font-size: 15px;
+        outline: none;
+        transition: 0.3s;
+    }
+
+    .form-section input:focus,
+    .form-section select:focus {
+        border-color:#971010;
+    }
+
+    #btnDebut {
+        width: 100%;
+        background-color: #971010;
+        border: none;
+        color: white;
+        padding: 12px;
+        border-radius: 8px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    #btnDebut:hover {
+        background-color: #971010;
+        transform: scale(1.03);
+    }
+
+    section h3 {
+        text-align: center;
+        color: #2b2d42;
+        margin-top: 30px;
+    }
+
+    #searchEnCours {
+        display: block;
+        margin: 15px auto;
+        padding: 10px;
+        width: 80%;
+        max-width: 500px;
+        border-radius: 8px;
+        border: 2px solid #ccc;
+    }
+
+    table {
+        width: 90%;
+        margin: 0 auto 40px auto;
+        border-collapse: collapse;
+        border-radius: 10px;
+        overflow: hidden;
+        background: rgb(199, 193, 193);
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    thead {
+        background-color: #cfcfcf;
+        color: rgb(39, 37, 37);
+    }
+
+    th, td {
+        padding: 12px;
+        text-align: center;
+        border-bottom: 1px solid #ddd;
+    }
+
+    tr:hover {
+        background-color: #f1f1f1;
+    }
+
+    th {
+        font-size: 15px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    td button {
+        border: none;
+        background: #971010;
+;
+        color: white;
+        border-radius: 6px;
+        padding: 6px 12px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    td button:hover {
+        background: #971010;
+
+    }
+
+    .scanner {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 20px;
+    }
+
+    footer {
+        background-color: #2b2d42;
+        color: #fff;
+        text-align: center;
+        padding: 10px;
+        font-size: 13px;
+    }
+</style>
+</head>
+
+<body>
+
+<nav style="display:flex; align-items:center; justify-content:space-between; padding:10px 20px; background:#cfd0d4; color:rgb(151, 16, 16);">
+    <div style="display:flex; align-items:center; gap:10px;">
+        <img src="images/logo.png" alt="Logo STEB" style="height:50px;">
+        <h2 id="titreCentre">Nom du Centre</h2>
+    </div>
+    <div>
+         <button onclick="window.location.href='ouvriers.html'" style="margin-right:10px;">
+           <i class="fa-solid fa-people-roof"></i> Ouvriers
+
+        </button>
+        <button onclick="window.location.href='historique.html'" style="margin-right:10px;">
+            <i class="fa-solid fa-clock-rotate-left"></i> Historique
+        </button>
+       
+        <button onclick="logout()">
+            <i class="fa-solid fa-right-from-bracket"></i> Déconnexion
+        </button>
+    </div>
+</nav>
+
+<section class="form-section">
+    <h3><i class="fa-solid fa-plus-circle"></i> Nouvelle Tâche</h3>
+    
+    <div class="scanner">
+        <div id="reader" style="width:280px"></div>
+    </div>
+
+    <input type="text" id="nDocument" placeholder="📄 N° Document (ou scanner)">
+  
+    <select id="nomOperateur" multiple placeholder="--Choisir Ouvrier--">
+  
+</select>
+
+    <input type="number" id="nbreOperateurs" placeholder="👥 Nombre d'opérateurs">
+ 
+    <select id="numMachine">
+        <option value="">--Sélectionner Machine--</option>
+        <option>Machine 1</option>
+        <option>Machine 2</option>
+        <option>Machine 3</option>
+        <option>Machine 4</option>
+        <option>Machine 5</option>
+    </select>
+
+    <select id="operation">
+        <option value="">--Choisir Opération--</option>
+        <option>Assemblage</option>
+        <option>Collage</option>
+        <option>Finition</option>
+    </select>
+
+    <button id="btnDebut" onclick="ajouterTache()"><i class="fa-solid fa-play"></i> Démarrer Tâche</button>
+</section>
+
+<section>
+    <h3><i class="fa-solid fa-list"></i> Tâches en Cours</h3>
+    <input type="text" id="searchEnCours" placeholder="🔍 Recherche N° Document / Date" oninput="filterEnCours()">
+
+    <table id="tableEnCours">
+        <thead>
+            <tr>
+                <th>N° Document</th>
+                <th>Nom Opérateur</th>
+                <th>Nb Opérateurs</th>
+                <th>Opération</th>
+                <th>Machine</th>
+                <th>Début</th>
+                <th>Pause</th>
+                <th>Cause Pause</th>
+                <th>Fin</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</section>
+
+<footer>
+    © 2025 STEB | Suivi de Production
+</footer>
+
+<script src="script.js"></script>
+<script>
+document.getElementById('titreCentre').innerText = localStorage.getItem('centreCharge') || '';
+
+function logout() {
+    localStorage.clear();
+    window.location.href = 'login.html';
+}
+
+function startScanner() {
+    const html5QrCode = new Html5Qrcode("reader");
+    html5QrCode.start(
+        { facingMode: "environment" },
+        { fps: 10, qrbox: 200 },
+        qrCodeMessage => {
+            document.getElementById("nDocument").value = qrCodeMessage;
+            html5QrCode.stop();
+        });
+}
+
+startScanner();
+</script>
+</body>
+</html>
